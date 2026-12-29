@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OK HUB by Omkar Kadam — Premium Streetwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: { 950: '#070709', 900: '#0e0e12', 800: '#16161d' },
+            gold: { 300: '#f3d576', 400: '#e2be52', 500: '#d4af37', 600: '#aa8520' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #f5d87c;
+      --bg-dark: #070709;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(245, 216, 124, 0.08), transparent 40%),
+        linear-gradient(180deg, #070709 0%, #0b0b0f 55%, #070709 100%);
+      color: #f4f4f5;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 4.2vw, 3rem);
+      line-height: 1.12;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0d; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d4af37, #7a5c12); border-radius: 999px; }
+
+    .glass {
+      background: rgba(16, 16, 22, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(24, 24, 32, 0.9), rgba(11, 11, 15, 0.95));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    /* Rack rod & hanger styling inspired by video showcase */
+    .rack-rod {
+      position: relative;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55) 15%, rgba(245, 216, 124, 0.9) 50%, rgba(212, 175, 55, 0.55) 85%, transparent);
+      border-radius: 999px;
+    }
+
+    .hanger-hook {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(212, 175, 55, 0.7);
+      border-bottom: 0;
+      border-radius: 999px 999px 0 0;
+      margin: 0 auto -2px;
+    }
+
+    .rack-scroll {
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .rack-item {
+      scroll-snap-align: center;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .rack-item.is-active {
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(245, 216, 124, 0.85);
+      box-shadow: 0 14px 32px -10px rgba(212, 175, 55, 0.38);
+    }
+
+    .gold-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f5d87c 0%, #d4af37 52%, #9e7818 100%);
+      color: #09090b;
+      transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .gold-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+    .gold-btn:hover::after { left: 160%; }
+    .gold-btn:hover { filter: brightness(1.06); box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32); }
+    .gold-btn:active { transform: scale(0.97); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -14px) scale(1.08); }
+    }
+    .ambient-orb { animation: floatSlow 9s ease-in-out infinite; pointer-events: none; }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter { animation: toastSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    .live-dot { animation: pulseGold 1.8s infinite; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.4s ease forwards; }
+  </style>
+</head>
+<body class="min-h-dvh flex flex-col selection:bg-gold-500/30 selection:text-gold-200">
+  <div class="fixed -top-24 -left-24 w-72 sm:w-80 h-72 sm:h-80 rounded-full bg-gold-500/10 blur-3xl ambient-orb z-0"></div>
+  <div class="fixed bottom-10 -right-24 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-amber-400/10 blur-3xl ambient-orb z-0"></div>
+
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-5 sm:right-5 z-[120] flex flex-col gap-2.5 sm:max-w-sm w-auto sm:w-full pointer-events-none"></div>
+
+  <!-- 1. ROLE-BASED LOGIN SCREEN -->
+  <div id="auth-screen" class="relative z-10 min-h-dvh flex items-center justify-center p-3 sm:p-6">
+    <div class="glass w-full max-w-md rounded-3xl p-5 sm:p-8 border border-gold-500/30 shadow-2xl space-y-5 sm:space-y-6 fade-up">
+      <div class="text-center space-y-2">
+        <div class="inline-flex flex-col items-center">
+          <svg viewBox="0 0 280 86" class="w-44 sm:w-56 h-auto drop-shadow-[0_6px_18px_rgba(212,175,55,0.28)]" role="img" aria-label="OK HUB by Omkar Kadam">
+            <path d="M126 15 L132 5 L140 13 L148 5 L154 15 Z" fill="#f3d576" />
+            <text x="140" y="48" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="38" letter-spacing="2">
+              OK <tspan fill="#e2be52">HUB</tspan>
+            </text>
+            <path d="M35 60 Q140 76 245 60" stroke="#d4af37" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <text x="140" y="79" text-anchor="middle" fill="#f3d576" font-family="Inter, sans-serif" font-weight="700" font-size="9.5" letter-spacing="3.5">
+              BY OMKAR KADAM
+            </text>
+          </svg>
+        </div>
+        <p class="text-xs text-zinc-400">Premium Streetwear • 30-Min Express Delivery</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-obsidian-950/90 border border-white/10">
+        <button type="button" id="ltab-customer" onclick="switchLoginTab('customer')" class="py-2.5 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 transition">Customer</button>
+        <button type="button" id="ltab-rider" onclick="switchLoginTab('rider')" class="py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition">Rider</button>
+        <button type="button" id="ltab-admin" onclick="switchLoginTab('admin')" class="py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition">Admin</button>
+      </div>
+
+      <form id="lform-customer" onsubmit="handleCustomerLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Full Name</label>
+          <input id="login-cust-name" required type="text" placeholder="e.g., Rohan Deshmukh" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Mobile Number</label>
+          <input id="login-cust-phone" required type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl font-extrabold text-sm gold-btn flex items-center justify-center gap-2">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i> Enter OK HUB Store
+        </button>
+        <p class="text-[11px] text-center text-zinc-500">Customer view shows ONLY Store &amp; Live Order Tracker.</p>
+      </form>
+
+      <form id="lform-rider" onsubmit="handleRiderLogin(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Registered Rider ID</label>
+          <input id="login-rider-id" required type="text" placeholder="e.g., RIDER01" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Password</label>
+          <input id="login-rider-pass" required type="password" placeholder="Enter rider password" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl font-extrabold text-sm gold-btn flex items-center justify-center gap-2">
+          <i data-lucide="bike" class="w-4 h-4"></i> Login to Rider Panel
+        </button>
+        <p class="text-[11px] text-center text-zinc-400 bg-white/5 py-1.5 rounded-lg font-mono">
+          Demo Rider: <span class="text-gold-300 font-bold">RIDER01</span> / <span class="text-gold-300 font-bold">1234</span>
+        </p>
+      </form>
+
+      <form id="lform-admin" onsubmit="handleAdminLogin(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Admin ID</label>
+          <input id="login-admin-id" required type="text" placeholder="okhub22" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Password</label>
+          <input id="login-admin-pass" required type="password" placeholder="Enter admin password" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-400" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl font-extrabold text-sm gold-btn flex items-center justify-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> Login as Owner / Admin
+        </button>
+        <p class="text-[11px] text-center text-zinc-400 bg-white/5 py-1.5 rounded-lg font-mono">
+          Credentials: <span class="text-gold-300 font-bold">okhub22</span> / <span class="text-gold-300 font-bold">OK2207</span>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. CUSTOMER APP -->
+  <div id="app-customer" class="hidden relative z-10 flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-40 glass border-b border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="switchCustomerTab('store')" class="flex items-center gap-2 text-left group min-w-0 shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-amber-700 text-obsidian-950 font-black text-xs sm:text-sm flex items-center justify-center shadow-lg">
+            OK
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-black tracking-tight text-white group-hover:text-gold-300 transition">OK HUB</span>
+            <span class="block text-[10px] uppercase tracking-widest text-gold-400 font-semibold">by Omkar Kadam</span>
+          </div>
+        </button>
+
+        <nav class="flex items-center gap-1 sm:gap-2 shrink-0">
+          <button id="ctab-store" onclick="switchCustomerTab('store')" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-obsidian-950 transition">
+            Store
+          </button>
+          <button id="ctab-track" onclick="switchCustomerTab('track')" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot shrink-0"></span>
+            <span class="hidden sm:inline">Track Order</span>
+            <span class="sm:hidden">Track</span>
+          </button>
+          <button onclick="toggleWishlistModal()" class="relative p-2 sm:p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gold-300 transition" title="Saved Items">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+            <span id="wishlist-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
+          </button>
+          <button onclick="toggleCart(true)" class="relative px-2.5 sm:px-3 py-2 rounded-xl gold-btn text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Bag</span>
+            <span id="cart-badge" class="px-1.5 py-0.5 rounded-full bg-obsidian-950 text-gold-300 text-[10px] font-black">0</span>
+          </button>
+          <button onclick="logout()" class="p-2 sm:p-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-zinc-300 hover:text-rose-300 border border-white/10 transition" title="Logout">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-8 flex-1 min-w-0">
+      <section id="cview-store" class="space-y-6 sm:space-y-8 fade-up min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <p id="cust-greeting" class="text-base sm:text-xl font-extrabold text-white truncate">Hi, Guest</p>
+            <p class="text-[11px] sm:text-xs text-zinc-400">New Collection • Tap or hover any hanger to inspect live</p>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass border border-gold-500/30 text-[11px] sm:text-xs font-semibold text-gold-300 shrink-0">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i> 30-Min Express
+          </div>
+        </div>
+
+        <!-- Hero Carousel -->
+        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-gold-500/30 shadow-2xl h-56 sm:h-72 md:h-[360px] group">
+          <div id="carousel-track" class="flex h-full transition-transform duration-700 ease-out"></div>
+          <button onclick="prevSlide()" aria-label="Previous Banner" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full glass border border-white/15 text-white flex items-center justify-center opacity-85 hover:opacity-100 hover:border-gold-400 transition">
+            <i data-lucide="chevron-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+          <button onclick="nextSlide()" aria-label="Next Banner" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full glass border border-white/15 text-white flex items-center justify-center opacity-85 hover:opacity-100 hover:border-gold-400 transition">
+            <i data-lucide="chevron-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+          <div id="carousel-dots" class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-2"></div>
+        </div>
+
+        <!-- Search, Category Tabs & Sort -->
+        <div id="store-catalog" class="glass rounded-2xl p-3 sm:p-4 space-y-3 sm:space-y-4">
+          <div class="flex flex-col md:flex-row gap-2.5 sm:gap-3 justify-between">
+            <div class="relative flex-1 min-w-0">
+              <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="search-input" oninput="renderCategoryRacks()" type="text" placeholder="Search shirts, tees, cargos, jackets..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <select id="sort-select" onchange="renderCategoryRacks()" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-zinc-200 focus:outline-none focus:border-gold-400">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+          <div id="category-pills" class="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"></div>
+        </div>
+
+        <!-- Video-Inspired Category Rack Lines -->
+        <div id="category-racks" class="space-y-8 sm:space-y-10"></div>
+      </section>
+
+      <!-- Track Order View -->
+      <section id="cview-track" class="hidden space-y-5 sm:space-y-6 fade-up min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-2xl font-black text-white">Live Order Tracker</h2>
+            <p class="text-xs text-zinc-400">Exact real-time timestamps recorded when your rider updates each stage.</p>
+          </div>
+          <button onclick="switchCustomerTab('store')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-gold-300">
+            + Order More
+          </button>
+        </div>
+        <div id="customer-orders-list" class="space-y-4 sm:space-y-5"></div>
+      </section>
+    </main>
+
+    <footer class="glass border-t border-gold-500/20 mt-10 sm:mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 text-sm">
+        <div class="space-y-1.5">
+          <p class="font-black text-white text-base">OK HUB <span class="text-gold-400">by Omkar Kadam</span></p>
+          <p class="text-xs text-zinc-400">FC Road, Shivajinagar, Pune, Maharashtra 411004</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition">WhatsApp</a>
+          <a href="tel:+919876543210" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-zinc-200 text-xs font-bold hover:bg-white/10 transition">Call Shop</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-bold hover:bg-gold-500/25 transition">Instagram</a>
+        </div>
+        <div class="md:text-right text-xs text-zinc-500 flex flex-col justify-center">
+          <span>Mon–Sun • 10:00 AM – 10:30 PM</span>
+          <span class="text-gold-400/80 mt-0.5">Premium Men's Streetwear</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 3. RIDER APP -->
+  <div id="app-rider" class="hidden relative z-10 flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-40 glass border-b border-gold-500/20">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 text-gold-300 flex items-center justify-center shrink-0">
+            <i data-lucide="bike" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-black text-white truncate">OK HUB Rider Panel</p>
+            <p id="rider-identity" class="text-[11px] text-gold-300 font-mono truncate">RIDER</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="rider-duty-btn" onclick="toggleRiderDuty()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Online</button>
+          <button onclick="logout()" class="p-2 sm:p-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-zinc-300 hover:text-rose-300 border border-white/10"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </header>
+    <main class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 sm:space-y-6 flex-1 min-w-0">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div class="glass rounded-2xl p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-zinc-400">Available</p><p id="rstat-avail" class="text-xl sm:text-2xl font-black text-gold-300 mt-1">0</p></div>
+        <div class="glass rounded-2xl p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-zinc-400">Active</p><p id="rstat-active" class="text-xl sm:text-2xl font-black text-sky-400 mt-1">0</p></div>
+        <div class="glass rounded-2xl p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-zinc-400">Delivered</p><p id="rstat-done" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1">0</p></div>
+      </div>
+      <div id="rider-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </main>
+  </div>
+
+  <!-- 4. ADMIN / OWNER APP -->
+  <div id="app-admin" class="hidden relative z-10 flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-40 glass border-b border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold-500 text-obsidian-950 font-black flex items-center justify-center shrink-0">OK</div>
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-black text-white truncate">OK HUB Owner Console</p>
+            <p class="text-[11px] text-gold-300 truncate">Admin ID: okhub22</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-zinc-200 hover:text-rose-300 border border-white/10 text-xs font-bold flex items-center gap-1.5 shrink-0">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8 flex-1 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+        <form onsubmit="adminAddRider(event)" class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-gold-500/20">
+          <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-gold-400"></i> Register Delivery Rider</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="ar-id" required type="text" placeholder="Rider ID (e.g., RIDER02)" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white" />
+            <input id="ar-pass" required type="text" placeholder="Password" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white" />
+            <input id="ar-name" required type="text" placeholder="Rider Full Name" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white" />
+            <input id="ar-phone" required type="tel" placeholder="Phone Number" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl gold-btn font-bold text-sm">Register Rider</button>
+        </form>
+
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-gold-400"></i> Registered Riders</h2>
+          <div id="admin-riders-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 sm:p-5 border border-gold-500/25 space-y-5 sm:space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="image-plus" class="w-4 h-4 text-gold-400"></i> Photo Manager (Add &amp; Remove Photos)</h2>
+            <p class="text-xs text-zinc-400">Upload files or paste URLs for Offer Banners and Store Products.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs font-bold">Saved in Browser</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+          <form id="admin-add-banner-form" onsubmit="adminAddBanner(event)" class="p-4 rounded-2xl bg-obsidian-950/75 border border-white/10 space-y-3">
+            <h3 class="text-sm font-bold text-gold-300">Add Offer / Hero Banner Photo</h3>
+            <input id="ab-title" required type="text" placeholder="Banner Title (e.g., Gold Rush Sale)" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white" />
+            <input id="ab-subtitle" type="text" placeholder="Subtitle / Offer Tag" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="ab-file" type="file" accept="image/*" class="text-xs text-zinc-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-gold-500/20 file:text-gold-300 file:font-bold" />
+              <input id="ab-url" type="url" placeholder="Or Image URL" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl gold-btn font-bold text-sm">Add Offer Banner</button>
+          </form>
+
+          <form id="admin-add-product-form" onsubmit="adminAddProduct(event)" class="p-4 rounded-2xl bg-obsidian-950/75 border border-white/10 space-y-3">
+            <h3 class="text-sm font-bold text-gold-300">Add Store Product Photo</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="ap-name" required type="text" placeholder="Product Name" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white" />
+              <select id="ap-category" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white">
+                <option value="Oversized Shirts">Oversized Shirts</option>
+                <option value="T-Shirts">T-Shirts</option>
+                <option value="Cargos & Jeans">Cargos &amp; Jeans</option>
+                <option value="Jackets">Jackets</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="ap-price" required type="number" min="1" placeholder="Price (₹)" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white" />
+              <input id="ap-mrp" type="number" min="1" placeholder="MRP (₹)" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="ap-file" type="file" accept="image/*" class="text-xs text-zinc-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-gold-500/20 file:text-gold-300 file:font-bold" />
+              <input id="ap-url" type="url" placeholder="Or Image URL" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-white" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl gold-btn font-bold text-sm">Add Product Photo</button>
+          </form>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Custom Offer Banners</h3>
+          <div id="admin-custom-banners" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Custom Store Products</h3>
+          <div id="admin-custom-products" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+        <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="package" class="w-4 h-4 text-gold-400"></i> All Orders Overview</h2>
+        <div id="admin-orders-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-dvh w-full max-w-md z-[60] glass border-l border-gold-500/25 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+      <h3 class="font-black text-white text-sm sm:text-base flex items-center gap-2"><i data-lucide="shopping-bag" class="w-4 h-4 text-gold-400"></i> Your Shopping Bag</h3>
+      <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+    <form onsubmit="placeOrder(event)" class="p-4 sm:p-5 border-t border-white/10 space-y-3 bg-obsidian-950/85">
+      <div class="flex gap-2">
+        <input id="coupon-input" type="text" placeholder="Coupon (try OKHUB10)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white uppercase" />
+        <button type="button" onclick="applyCoupon()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-gold-300 text-xs font-bold shrink-0">Apply</button>
+      </div>
+      <textarea id="checkout-address" required rows="2" placeholder="Delivery address, landmark & pincode in Pune..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white focus:outline-none focus:border-gold-400"></textarea>
+      <div class="flex items-center justify-between text-sm font-extrabold text-white">
+        <span>Total Payable</span>
+        <span id="cart-total" class="text-gold-300 text-lg">₹0</span>
+      </div>
+      <button type="submit" class="w-full py-3 rounded-xl gold-btn font-black text-sm">Place Express Order</button>
+    </form>
+  </aside>
+
+  <!-- PRODUCT QUICK-VIEW MODAL -->
+  <div id="qv-modal" onclick="if(event.target===this) closeQuickView()" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div id="qv-content" class="glass max-w-2xl w-full max-h-[90dvh] overflow-y-auto rounded-3xl border border-gold-500/30 grid grid-cols-1 sm:grid-cols-2 fade-up"></div>
+  </div>
+
+  <!-- WISHLIST MODAL -->
+  <div id="wl-modal" onclick="if(event.target===this) toggleWishlistModal()" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass max-w-lg w-full max-h-[90dvh] rounded-3xl p-5 sm:p-6 border border-gold-500/30 space-y-4 fade-up flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-rose-400"></i> Saved Streetwear</h3>
+        <button onclick="toggleWishlistModal()" class="p-1.5 rounded-lg bg-white/5 text-zinc-300"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="wishlist-items" class="space-y-3 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      { id: 'ok1', name: 'Noir Heavyweight Oversized Shirt', category: 'Oversized Shirts', price: 1499, mrp: 2499, fabric: '260 GSM Brushed Cotton Twill', img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80', badge: 'DROP 01' },
+      { id: 'ok2', name: 'Royal Sage Linen Boxy Shirt', category: 'Oversized Shirts', price: 1599, mrp: 2599, fabric: 'Breathable Linen-Cotton Weave', img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80', badge: 'BESTSELLER' },
+      { id: 'ok3', name: 'Crown Gold Print Oversized Tee', category: 'T-Shirts', price: 899, mrp: 1499, fabric: '240 GSM Combed Loopback Jersey', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80', badge: 'TRENDING' },
+      { id: 'ok4', name: 'Obsidian Acid Wash Street Tee', category: 'T-Shirts', price: 999, mrp: 1699, fabric: 'Enzyme Vintage Wash Cotton', img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80', badge: 'LIMITED' },
+      { id: 'ok5', name: 'Tactical Multi-Pocket Cargo Pants', category: 'Cargos & Jeans', price: 1899, mrp: 2999, fabric: 'Ripstop Stretch Twill', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=700&q=80', badge: 'HOT' },
+      { id: 'ok6', name: 'Charcoal Relaxed Fit Denim', category: 'Cargos & Jeans', price: 1799, mrp: 2699, fabric: '12.5oz Rigid Selvedge Feel', img: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80', badge: 'NEW' },
+      { id: 'ok7', name: 'Midnight Suede Bomber Jacket', category: 'Jackets', price: 2799, mrp: 4499, fabric: 'Micro-Suede + Satin Lining', img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80', badge: 'LUXURY' },
+      { id: 'ok8', name: 'Street Utility Zip Overshirt', category: 'Jackets', price: 2199, mrp: 3499, fabric: 'Structured Heavy Gabardine', img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80', altImg: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80', badge: 'TOP RATED' }
+    ];
+
+    const DEFAULT_BANNERS = [
+      { id: 'def-b1', title: 'New Collection • Premium Streetwear', subtitle: 'Interactive hanger line — hover or tap any drop to inspect live.', tag: 'Limited Drop', img: 'https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1400&q=80', isCustom: false },
+      { id: 'def-b2', title: '30-Min Express Delivery in Pune', subtitle: 'Verified riders pick up from our store with live timestamp tracking.', tag: 'Live Rider Sync', img: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1400&q=80', isCustom: false },
+      { id: 'def-b3', title: 'Signature Gold Stitch Collection', subtitle: 'Elevated silhouettes built for day-to-night streetwear.', tag: 'New Arrival', img: 'https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1400&q=80', isCustom: false }
+    ];
+
+    const CATEGORIES = ['All', 'Oversized Shirts', 'T-Shirts', 'Cargos & Jeans', 'Jackets'];
+    const RACK_CATEGORIES = ['Oversized Shirts', 'T-Shirts', 'Cargos & Jeans', 'Jackets'];
+    const SIZES = ['S', 'M', 'L', 'XL'];
+    const STATUS_STEPS = ['Order Placed', 'Accepted by Rider', 'Picked Up from Store', 'Out for Delivery', 'Delivered'];
+
+    function getStorage(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+    }
+    function setStorage(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+    function initSeedData() {
+      const riders = getStorage('okhub_riders', null);
+      if (!riders || riders.length === 0) {
+        setStorage('okhub_riders', [{ id: 'RIDER01', password: '1234', name: 'Rahul Patil', phone: '9876543210' }]);
+      }
+      if (!localStorage.getItem('okhub_orders')) setStorage('okhub_orders', []);
+      if (!localStorage.getItem('okhub_cart')) setStorage('okhub_cart', []);
+      if (!localStorage.getItem('okhub_wishlist')) setStorage('okhub_wishlist', []);
+      if (!localStorage.getItem('okhub_custom_banners')) setStorage('okhub_custom_banners', []);
+      if (!localStorage.getItem('okhub_custom_products')) setStorage('okhub_custom_products', []);
+    }
+
+    function getAllProducts() { return [...getStorage('okhub_custom_products', []), ...DEFAULT_PRODUCTS]; }
+    function getAllBanners() { return [...getStorage('okhub_custom_banners', []), ...DEFAULT_BANNERS]; }
+    function getCurrentTimeStr() { return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }); }
+
+    function showToast(msg, type = 'gold') {
+      const box = document.getElementById('toast-container');
+      const color = type === 'error' ? 'border-rose-500/50 text-rose-200' : type === 'success' ? 'border-emerald-500/50 text-emerald-200' : 'border-gold-400/50 text-gold-200';
+      const el = document.createElement('div');
+      el.className = `glass toast-enter rounded-2xl px-4 py-3 text-xs font-bold border ${color} shadow-xl`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2900);
+    }
+
+    let session = getStorage('okhub_session', null);
+    let activeCategory = 'All';
+    let selectedSizes = {};
+    let activeByCategory = {};
+    let viewAngleByProduct = {};
+    let discountRate = 0;
+    let riderOnline = true;
+    let pollTimer = null;
+
+    function switchLoginTab(tab) {
+      ['customer', 'rider', 'admin'].forEach(t => {
+        document.getElementById(`ltab-${t}`).className = t === tab
+          ? 'py-2.5 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 transition'
+          : 'py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition';
+        document.getElementById(`lform-${t}`).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function handleCustomerLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('login-cust-name').value.trim();
+      const phone = document.getElementById('login-cust-phone').value.trim();
+      session = { role: 'customer', name, phone };
+      setStorage('okhub_session', session);
+      showToast(`Welcome to OK HUB, ${name}!`, 'gold');
+      applyRoleRoute();
+    }
+
+    function handleRiderLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('login-rider-id').value.trim().toUpperCase();
+      const pass = document.getElementById('login-rider-pass').value.trim();
+      const riders = getStorage('okhub_riders', []);
+      const found = riders.find(r => r.id.toUpperCase() === id && r.password === pass);
+      if (!found) return showToast('Only registered riders can log in.', 'error');
+      session = { role: 'rider', id: found.id, name: found.name, phone: found.phone };
+      setStorage('okhub_session', session);
+      showToast(`Rider ${found.name} online!`, 'success');
+      applyRoleRoute();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('login-admin-id').value.trim();
+      const pass = document.getElementById('login-admin-pass').value.trim();
+      if (id === 'okhub22' && pass === 'OK2207') {
+        session = { role: 'admin', name: 'Omkar Kadam (Owner)' };
+        setStorage('okhub_session', session);
+        showToast('Owner console unlocked.', 'gold');
+        applyRoleRoute();
+      } else {
+        showToast('Invalid Admin credentials.', 'error');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('okhub_session');
+      session = null;
+      if (pollTimer) clearInterval(pollTimer);
+      applyRoleRoute();
+    }
+
+    function applyRoleRoute() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-customer').classList.add('hidden');
+      document.getElementById('app-rider').classList.add('hidden');
+      document.getElementById('app-admin').classList.add('hidden');
+
+      if (!session) {
+        document.getElementById('auth-screen').classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      if (session.role === 'customer') {
+        document.getElementById('app-customer').classList.remove('hidden');
+        document.getElementById('cust-greeting').textContent = `Hi, ${session.name.split(' ')[0]}`;
+        renderCarousel();
+        renderCategories();
+        renderCategoryRacks();
+        updateCartUI();
+        updateWishlistBadge();
+        renderCustomerOrders();
+        startRealtimeSync();
+      } else if (session.role === 'rider') {
+        document.getElementById('app-rider').classList.remove('hidden');
+        document.getElementById('rider-identity').textContent = `${session.name} • ${session.id}`;
+        renderRiderDashboard();
+        startRealtimeSync();
+      } else if (session.role === 'admin') {
+        document.getElementById('app-admin').classList.remove('hidden');
+        renderAdminDashboard();
+      }
+      lucide.createIcons();
+    }
+
+    let slideIdx = 0;
+    function renderCarousel() {
+      const banners = getAllBanners();
+      if (slideIdx >= banners.length) slideIdx = 0;
+      document.getElementById('carousel-track').innerHTML = banners.map(b => `
+        <div class="min-w-full h-full relative">
+          <img src="${b.img}" onerror="this.src='https://placehold.co/1400x500/141418/d4af37?text=OK+HUB+Offer'" class="w-full h-full object-cover" alt="${b.title}" />
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950/95 via-obsidian-950/75 to-obsidian-950/20 flex items-center px-11 sm:px-14">
+            <div class="max-w-lg space-y-2 sm:space-y-3 min-w-0">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-[10px] sm:text-xs font-bold uppercase">${b.tag || 'OK HUB'}</span>
+              <h2 class="hero-title font-black text-white break-words">${b.title}</h2>
+              <p class="text-zinc-300 text-[11px] sm:text-sm line-clamp-2">${b.subtitle || ''}</p>
+              <button onclick="document.getElementById('store-catalog').scrollIntoView({behavior:'smooth'})" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl gold-btn font-bold text-xs sm:text-sm">Explore Drop</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('carousel-dots').innerHTML = banners.map((_, i) => `
+        <button onclick="goToSlide(${i})" class="${i === slideIdx ? 'w-7 bg-gold-400' : 'w-2 bg-white/35'} h-2 rounded-full transition-all"></button>
+      `).join('');
+      document.getElementById('carousel-track').style.transform = `translateX(-${slideIdx * 100}%)`;
+      lucide.createIcons();
+    }
+    function goToSlide(i) { slideIdx = i; renderCarousel(); }
+    function nextSlide() { const len = getAllBanners().length; if (len) goToSlide((slideIdx + 1) % len); }
+    function prevSlide() { const len = getAllBanners().length; if (len) goToSlide((slideIdx - 1 + len) % len); }
+
+    setInterval(() => {
+      if (session && session.role === 'customer' && document.getElementById('cview-store') && !document.getElementById('cview-store').classList.contains('hidden')) {
+        nextSlide();
+      }
+    }, 5200);
+
+    function switchCustomerTab(tab) {
+      const isStore = tab === 'store';
+      document.getElementById('cview-store').classList.toggle('hidden', !isStore);
+      document.getElementById('cview-track').classList.toggle('hidden', isStore);
+      document.getElementById('ctab-store').className = isStore ? 'px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-obsidian-950' : 'px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white hover:bg-white/5';
+      document.getElementById('ctab-track').className = !isStore ? 'px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-obsidian-950 flex items-center gap-1.5' : 'px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-300 hover:text-white hover:bg-white/5 flex items-center gap-1.5';
+      if (!isStore) renderCustomerOrders();
+      lucide.createIcons();
+    }
+
+    function renderCategories() {
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map(cat => `
+        <button onclick="setCategory('${cat}')" class="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold border shrink-0 transition ${
+          activeCategory === cat ? 'bg-gold-500 text-obsidian-950 border-gold-300' : 'bg-obsidian-950 text-zinc-300 border-white/10 hover:border-gold-400/40'
+        }">${cat}</button>
+      `).join('');
+    }
+    function setCategory(cat) { activeCategory = cat; renderCategories(); renderCategoryRacks(); }
+
+    function selectRackItem(cat, pid) {
+      activeByCategory[cat] = pid;
+      renderCategoryRacks();
+    }
+
+    function setProductAngle(pid, angle) {
+      viewAngleByProduct[pid] = angle;
+      renderCategoryRacks();
+    }
+
+    function scrollRack(catKey, dir) {
+      const el = document.getElementById(`rack-strip-${catKey}`);
+      if (el) el.scrollBy({ left: dir * 260, behavior: 'smooth' });
+    }
+
+    function renderCategoryRacks() {
+      const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+      const sort = document.getElementById('sort-select')?.value || 'featured';
+      const wishlist = getStorage('okhub_wishlist', []);
+      const allProducts = getAllProducts();
+
+      const catsToRender = activeCategory === 'All' ? RACK_CATEGORIES : [activeCategory];
+
+      const html = catsToRender.map((cat, cIdx) => {
+        let items = allProducts.filter(p =>
+          p.category === cat &&
+          (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+        );
+        if (sort === 'price-asc') items.sort((a, b) => a.price - b.price);
+        if (sort === 'price-desc') items.sort((a, b) => b.price - a.price);
+        if (!items.length) return '';
+
+        const activeId = items.some(x => x.id === activeByCategory[cat]) ? activeByCategory[cat] : items[0].id;
+        const activeProd = items.find(x => x.id === activeId) || items[0];
+        const angle = viewAngleByProduct[activeProd.id] || 'front';
+        const displayImg = angle === 'back' && activeProd.altImg ? activeProd.altImg : activeProd.img;
+        const isSaved = wishlist.includes(activeProd.id);
+        const curSize = selectedSizes[activeProd.id] || 'L';
+        const mrp = activeProd.mrp || Math.round(activeProd.price * 1.5);
+        const rackKey = `cat-${cIdx}`;
+
+        return `
+          <section class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-gold-500/20 space-y-5 min-w-0">
+            <!-- Category Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/35 text-gold-300 text-[10px] font-extrabold uppercase tracking-wider">Category</span>
+                <h3 class="text-base sm:text-xl font-black text-white">${cat}</h3>
+                <span class="text-xs text-zinc-500">(${items.length} drops)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="scrollRack('${rackKey}', -1)" aria-label="Scroll Left" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <button onclick="scrollRack('${rackKey}', 1)" aria-label="Scroll Right" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            <!-- Horizontal Hanging-Rack Line (Video Style) -->
+            <div class="space-y-1">
+              <div class="rack-rod"></div>
+              <div id="rack-strip-${rackKey}" class="rack-scroll flex items-start gap-3 sm:gap-4 overflow-x-auto pt-1 pb-3 px-1">
+                ${items.map(p => {
+                  const selected = p.id === activeProd.id;
+                  return `
+                    <button
+                      type="button"
+                      onmouseenter="selectRackItem('${cat}', '${p.id}')"
+                      onclick="selectRackItem('${cat}', '${p.id}')"
+                      class="rack-item ${selected ? 'is-active bg-obsidian-900/95 border-gold-400' : 'bg-obsidian-950/75 border-white/10 hover:border-gold-400/40'} shrink-0 w-28 sm:w-36 md:w-40 rounded-2xl border p-2 text-left flex flex-col"
+                    >
+                      <div class="hanger-hook"></div>
+                      <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-950">
+                        <img src="${p.img}" onerror="this.src='https://placehold.co/500x625/141418/d4af37?text=OK+HUB'" class="w-full h-full object-cover" alt="${p.name}" />
+                        <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-obsidian-950/85 text-[9px] font-bold text-gold-300">${p.isCustom ? 'NEW' : (p.badge || 'DROP')}</span>
+                      </div>
+                      <p class="mt-2 text-[11px] sm:text-xs font-bold text-white truncate">${p.name}</p>
+                      <p class="text-[11px] font-extrabold text-gold-300">₹${Number(p.price).toLocaleString('en-IN')}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Interactive Spotlight Inspector for Selected Item -->
+            <div class="rounded-2xl bg-obsidian-950/80 border border-white/10 p-3.5 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center">
+              <div class="md:col-span-4 flex flex-col items-center gap-2.5">
+                <div class="relative w-full max-w-[260px] aspect-[4/5] rounded-2xl overflow-hidden border border-gold-500/25 bg-obsidian-900">
+                  <img src="${displayImg}" onerror="this.src='https://placehold.co/600x750/141418/d4af37?text=OK+HUB'" class="w-full h-full object-cover" alt="${activeProd.name}" />
+                  <button onclick="toggleWishlist('${activeProd.id}')" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-obsidian-950/85 border border-white/15 flex items-center justify-center ${isSaved ? 'text-rose-400' : 'text-zinc-300 hover:text-rose-300'}">
+                    <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+                <div class="inline-flex rounded-xl bg-obsidian-900 p-1 border border-white/10 text-[11px] font-bold">
+                  <button onclick="setProductAngle('${activeProd.id}','front')" class="px-3 py-1 rounded-lg ${angle==='front'?'bg-gold-500 text-obsidian-950':'text-zinc-400'}">Front</button>
+                  <button onclick="setProductAngle('${activeProd.id}','back')" class="px-3 py-1 rounded-lg ${angle==='back'?'bg-gold-500 text-obsidian-950':'text-zinc-400'}">Alt View</button>
+                </div>
+              </div>
+
+              <div class="md:col-span-8 space-y-3.5 min-w-0">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">${activeProd.category}</p>
+                    <h4 class="text-lg sm:text-2xl font-black text-white break-words">${activeProd.name}</h4>
+                    <p class="text-xs text-zinc-400 mt-0.5">${activeProd.fabric || 'Crafted in heavyweight streetwear weave. Cut oversized. Made to last.'}</p>
+                  </div>
+                  <div class="text-left sm:text-right">
+                    <p class="text-xl sm:text-2xl font-black text-gold-300">₹${Number(activeProd.price).toLocaleString('en-IN')}</p>
+                    <p class="text-xs text-zinc-500 line-through">MRP ₹${Number(mrp).toLocaleString('en-IN')}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs text-zinc-400 mr-1">Size:</span>
+                  ${SIZES.map(sz => `
+                    <button onclick="selectedSizes['${activeProd.id}']='${sz}'; renderCategoryRacks();" class="w-9 h-9 rounded-xl text-xs font-bold border ${curSize===sz?'bg-gold-500 text-obsidian-950 border-gold-300':'bg-obsidian-900 text-zinc-300 border-white/10'}">${sz}</button>
+                  `).join('')}
+                </div>
+
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                  <button onclick="addToCart('${activeProd.id}')" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl gold-btn font-black text-xs sm:text-sm">Add to Bag</button>
+                  <button onclick="openQuickView('${activeProd.id}')" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-white">Quick View</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      document.getElementById('category-racks').innerHTML = html || '<div class="glass rounded-2xl p-10 text-center text-sm text-zinc-400">No products match your search.</div>';
+      lucide.createIcons();
+    }
+
+    function toggleWishlist(pid) {
+      const list = getStorage('okhub_wishlist', []);
+      const idx = list.indexOf(pid);
+      if (idx >= 0) { list.splice(idx, 1); showToast('Removed from Saved', 'gold'); }
+      else { list.push(pid); showToast('Saved to Wishlist', 'gold'); }
+      setStorage('okhub_wishlist', list);
+      updateWishlistBadge();
+      renderCategoryRacks();
+      renderWishlistModal();
+    }
+
+    function updateWishlistBadge() {
+      const count = getStorage('okhub_wishlist', []).length;
+      const badge = document.getElementById('wishlist-badge');
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+    }
+
+    function toggleWishlistModal() {
+      const modal = document.getElementById('wl-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) renderWishlistModal();
+    }
+
+    function renderWishlistModal() {
+      const ids = getStorage('okhub_wishlist', []);
+      const items = getAllProducts().filter(p => ids.includes(p.id));
+      document.getElementById('wishlist-items').innerHTML = items.map(p => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-obsidian-950/80 border border-white/10 min-w-0">
+          <img src="${p.img}" class="w-12 h-14 sm:w-14 sm:h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-white truncate">${p.name}</p>
+            <p class="text-xs text-gold-300 font-bold">₹${Number(p.price).toLocaleString('en-IN')}</p>
+          </div>
+          <button onclick="addToCart('${p.id}'); toggleWishlistModal();" class="px-2.5 py-1.5 rounded-lg gold-btn text-xs font-bold shrink-0">Add</button>
+          <button onclick="toggleWishlist('${p.id}')" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-300 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join('') || '<p class="text-xs text-zinc-400 text-center py-6">No saved items yet.</p>';
+      lucide.createIcons();
+    }
+
+    function openQuickView(pid) {
+      const p = getAllProducts().find(x => x.id === pid);
+      if (!p) return;
+      const curSize = selectedSizes[pid] || 'L';
+      document.getElementById('qv-content').innerHTML = `
+        <div class="aspect-square sm:aspect-auto bg-obsidian-950">
+          <img src="${p.img}" onerror="this.src='https://placehold.co/600x700/141418/d4af37?text=OK+HUB'" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">${p.category}</p>
+                <h3 class="text-base sm:text-lg font-black text-white break-words">${p.name}</h3>
+              </div>
+              <button onclick="closeQuickView()" class="p-1.5 rounded-lg bg-white/5 text-zinc-300 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p class="text-xl font-black text-gold-300">₹${Number(p.price).toLocaleString('en-IN')}</p>
+            <p class="text-xs text-zinc-400">Fabric: <span class="text-zinc-200">${p.fabric || 'Premium Streetwear Cotton Blend'}</span></p>
+            <div>
+              <p class="text-xs text-zinc-400 mb-1.5">Select Size</p>
+              <div class="flex gap-2">
+                ${SIZES.map(sz => `<button onclick="selectedSizes['${p.id}']='${sz}'; openQuickView('${p.id}')" class="w-9 h-9 rounded-xl text-xs font-bold border ${curSize===sz?'bg-gold-500 text-obsidian-950 border-gold-300':'bg-obsidian-950 text-zinc-300 border-white/10'}">${sz}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <button onclick="addToCart('${p.id}'); closeQuickView();" class="w-full py-3 rounded-xl gold-btn font-black text-sm">Add to Bag</button>
+        </div>
+      `;
+      document.getElementById('qv-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeQuickView() { document.getElementById('qv-modal').classList.add('hidden'); }
+
+    function toggleCart(open) {
+      document.getElementById('cart-backdrop').classList.toggle('hidden', !open);
+      document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
+    }
+
+    function addToCart(pid) {
+      const p = getAllProducts().find(x => x.id === pid);
+      if (!p) return;
+      const size = selectedSizes[pid] || 'L';
+      const cart = getStorage('okhub_cart', []);
+      const ex = cart.find(i => i.id === pid && i.size === size);
+      if (ex) ex.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, size, qty: 1 });
+      setStorage('okhub_cart', cart);
+      updateCartUI();
+      showToast(`Added ${p.name} (${size})`, 'gold');
+    }
+
+    function updateQty(idx, delta) {
+      const cart = getStorage('okhub_cart', []);
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      setStorage('okhub_cart', cart);
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      if (code === 'OKHUB10') { discountRate = 0.1; showToast('10% OKHUB10 discount applied!', 'success'); }
+      else { discountRate = 0; showToast('Invalid coupon code.', 'error'); }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cart = getStorage('okhub_cart', []);
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = Math.round(subtotal * (1 - discountRate));
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('cart-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+      document.getElementById('cart-items').innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 p-3 rounded-2xl bg-obsidian-950/80 border border-white/10 min-w-0">
+          <img src="${item.img}" class="w-12 h-14 sm:w-14 sm:h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-white truncate">${item.name}</p>
+            <p class="text-[11px] text-zinc-400">Size ${item.size} • ₹${item.price}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateQty(${idx},-1)" class="w-7 h-7 rounded-md bg-white/10 text-xs font-bold">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button onclick="updateQty(${idx},1)" class="w-7 h-7 rounded-md bg-white/10 text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-zinc-400 text-center py-10">Your bag is empty.</p>';
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      const cart = getStorage('okhub_cart', []);
+      if (!cart.length) return showToast('Add items to your bag first.', 'error');
+      const address = document.getElementById('checkout-address').value.trim();
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = Math.round(subtotal * (1 - discountRate));
+      const nowTime = getCurrentTimeStr();
+      const order = {
+        id: 'OK-' + Math.floor(100000 + Math.random() * 900000),
+        customerName: session.name,
+        customerPhone: session.phone,
+        address,
+        items: cart,
+        total,
+        statusIndex: 0,
+        timestamps: { 0: nowTime },
+        rider: null
+      };
+      const orders = getStorage('okhub_orders', []);
+      orders.unshift(order);
+      setStorage('okhub_orders', orders);
+      setStorage('okhub_cart', []);
+      discountRate = 0;
+      document.getElementById('coupon-input').value = '';
+      document.getElementById('checkout-address').value = '';
+      updateCartUI();
+      toggleCart(false);
+      switchCustomerTab('track');
+      showToast(`Order ${order.id} placed at ${nowTime}!`, 'success');
+    }
+
+    function renderCustomerOrders() {
+      const orders = getStorage('okhub_orders', []).filter(o => o.customerPhone === session.phone);
+      document.getElementById('customer-orders-list').innerHTML = orders.map(o => {
+        const pct = Math.round((o.statusIndex / (STATUS_STEPS.length - 1)) * 100);
+        return `
+          <div class="glass rounded-2xl p-4 sm:p-5 border border-gold-500/20 space-y-4 min-w-0">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-mono font-black text-white">${o.id}</span>
+                <span class="ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-500/20 text-gold-300">${STATUS_STEPS[o.statusIndex]}</span>
+              </div>
+              <span class="text-gold-300 font-black">₹${o.total.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-gold-400 to-emerald-400 transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${STATUS_STEPS.map((st, i) => `
+                <div class="p-2.5 rounded-xl border ${i <= o.statusIndex ? 'bg-gold-500/10 border-gold-400/40' : 'bg-obsidian-950/60 border-white/5 opacity-60'}">
+                  <p class="text-[11px] font-bold text-white leading-snug">${st}</p>
+                  <p class="text-[10px] font-mono text-gold-300 mt-0.5">${o.timestamps?.[i] || 'Pending'}</p>
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-xs text-zinc-400 break-words">Rider: <span class="text-zinc-200 font-semibold">${o.rider ? `${o.rider.name} (${o.rider.phone})` : 'Assigning registered OK HUB rider...'}</span></p>
+          </div>
+        `;
+      }).join('') || '<div class="glass rounded-2xl p-8 text-center text-sm text-zinc-400">No orders yet.</div>';
+    }
+
+    function toggleRiderDuty() {
+      riderOnline = !riderOnline;
+      const btn = document.getElementById('rider-duty-btn');
+      btn.textContent = riderOnline ? 'Online' : 'Offline';
+      btn.className = riderOnline
+        ? 'px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+        : 'px-3 py-2 rounded-xl text-xs font-extrabold bg-zinc-700/40 text-zinc-400 border border-white/10';
+    }
+
+    function riderAcceptOrder(oid) {
+      const orders = getStorage('okhub_orders', []);
+      const o = orders.find(x => x.id === oid);
+      if (!o || o.rider) return;
+      o.rider = { id: session.id, name: session.name, phone: session.phone };
+      o.statusIndex = 1;
+      o.timestamps[1] = getCurrentTimeStr();
+      setStorage('okhub_orders', orders);
+      renderRiderDashboard();
+      showToast(`Accepted ${oid}`, 'success');
+    }
+
+    function riderAdvanceStatus(oid) {
+      const orders = getStorage('okhub_orders', []);
+      const o = orders.find(x => x.id === oid);
+      if (!o || o.statusIndex >= STATUS_STEPS.length - 1) return;
+      o.statusIndex += 1;
+      o.timestamps[o.statusIndex] = getCurrentTimeStr();
+      setStorage('okhub_orders', orders);
+      renderRiderDashboard();
+      showToast(`${oid} → ${STATUS_STEPS[o.statusIndex]}`, 'gold');
+    }
+
+    function renderRiderDashboard() {
+      const orders = getStorage('okhub_orders', []);
+      const avail = orders.filter(o => !o.rider);
+      const active = orders.filter(o => o.rider?.id === session.id && o.statusIndex < STATUS_STEPS.length - 1);
+      const done = orders.filter(o => o.rider?.id === session.id && o.statusIndex === STATUS_STEPS.length - 1);
+      document.getElementById('rstat-avail').textContent = avail.length;
+      document.getElementById('rstat-active').textContent = active.length;
+      document.getElementById('rstat-done').textContent = done.length;
+
+      const visible = [...avail, ...active, ...done];
+      document.getElementById('rider-orders-list').innerHTML = visible.map(o => `
+        <div class="glass rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3 min-w-0">
+          <div class="flex justify-between items-center gap-2">
+            <span class="font-mono font-black text-white">${o.id}</span>
+            <span class="text-xs font-bold text-gold-300">${STATUS_STEPS[o.statusIndex]}</span>
+          </div>
+          <p class="text-xs text-zinc-300 break-words">${o.customerName} • ${o.customerPhone}</p>
+          <p class="text-xs text-zinc-400 break-words">${o.address}</p>
+          ${!o.rider
+            ? `<button onclick="riderAcceptOrder('${o.id}')" class="w-full py-2.5 rounded-xl gold-btn font-bold text-xs">Accept Order</button>`
+            : o.rider.id === session.id && o.statusIndex < STATUS_STEPS.length - 1
+              ? `<button onclick="riderAdvanceStatus('${o.id}')" class="w-full py-2.5 rounded-xl gold-btn font-bold text-xs">Mark: ${STATUS_STEPS[o.statusIndex + 1]}</button>`
+              : `<p class="text-xs text-emerald-400 font-bold">Completed at ${o.timestamps[4] || ''}</p>`
+          }
+        </div>
+      `).join('') || '<p class="text-sm text-zinc-400 col-span-full">No delivery orders yet.</p>';
+    }
+
+    function readImageSource(fileInput, urlInput) {
+      return new Promise((resolve, reject) => {
+        const file = fileInput?.files?.[0];
+        const url = (urlInput?.value || '').trim();
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Could not read file'));
+          reader.readAsDataURL(file);
+        } else if (url) resolve(url);
+        else reject(new Error('Upload a photo or paste an image URL.'));
+      });
+    }
+
+    async function adminAddBanner(e) {
+      e.preventDefault();
+      try {
+        const img = await readImageSource(document.getElementById('ab-file'), document.getElementById('ab-url'));
+        const banners = getStorage('okhub_custom_banners', []);
+        banners.unshift({
+          id: 'cb-' + Date.now(),
+          title: document.getElementById('ab-title').value.trim(),
+          subtitle: document.getElementById('ab-subtitle').value.trim() || 'Special OK HUB Offer',
+          tag: 'Admin Offer',
+          img,
+          isCustom: true
+        });
+        setStorage('okhub_custom_banners', banners);
+        document.getElementById('admin-add-banner-form').reset();
+        showToast('Offer banner added!', 'success');
+        renderAdminDashboard();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    function adminRemoveBannerPhoto(id) {
+      setStorage('okhub_custom_banners', getStorage('okhub_custom_banners', []).filter(b => b.id !== id));
+      showToast('Banner photo removed.', 'gold');
+      renderAdminDashboard();
+    }
+
+    async function adminAddProduct(e) {
+      e.preventDefault();
+      try {
+        const img = await readImageSource(document.getElementById('ap-file'), document.getElementById('ap-url'));
+        const price = Number(document.getElementById('ap-price').value);
+        const mrp = Number(document.getElementById('ap-mrp').value) || Math.round(price * 1.5);
+        const products = getStorage('okhub_custom_products', []);
+        products.unshift({
+          id: 'cp-' + Date.now(),
+          name: document.getElementById('ap-name').value.trim(),
+          category: document.getElementById('ap-category').value,
+          price,
+          mrp,
+          img,
+          badge: 'CUSTOM',
+          isCustom: true
+        });
+        setStorage('okhub_custom_products', products);
+        document.getElementById('admin-add-product-form').reset();
+        showToast('Product photo added!', 'success');
+        renderAdminDashboard();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    function adminRemoveProductPhoto(id) {
+      setStorage('okhub_custom_products', getStorage('okhub_custom_products', []).filter(p => p.id !== id));
+      showToast('Product photo removed.', 'gold');
+      renderAdminDashboard();
+    }
+
+    function adminAddRider(e) {
+      e.preventDefault();
+      const id = document.getElementById('ar-id').value.trim().toUpperCase();
+      const password = document.getElementById('ar-pass').value.trim();
+      const name = document.getElementById('ar-name').value.trim();
+      const phone = document.getElementById('ar-phone').value.trim();
+      const riders = getStorage('okhub_riders', []);
+      if (riders.some(r => r.id.toUpperCase() === id)) return showToast('Rider ID already exists.', 'error');
+      riders.push({ id, password, name, phone });
+      setStorage('okhub_riders', riders);
+      e.target.reset();
+      showToast(`Rider ${id} registered.`, 'success');
+      renderAdminDashboard();
+    }
+
+    function adminDeleteRider(id) {
+      setStorage('okhub_riders', getStorage('okhub_riders', []).filter(r => r.id !== id));
+      showToast(`Rider ${id} removed.`, 'gold');
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const riders = getStorage('okhub_riders', []);
+      document.getElementById('admin-riders-list').innerHTML = riders.map(r => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-obsidian-950/80 border border-white/10 text-xs min-w-0">
+          <div class="truncate"><span class="font-mono font-bold text-gold-300">${r.id}</span> • <span class="text-white font-semibold">${r.name}</span> <span class="text-zinc-400">(${r.phone})</span></div>
+          <button onclick="adminDeleteRider('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 font-bold shrink-0">Remove</button>
+        </div>
+      `).join('');
+
+      const banners = getStorage('okhub_custom_banners', []);
+      document.getElementById('admin-custom-banners').innerHTML = banners.map(b => `
+        <div class="glass-card rounded-xl overflow-hidden flex flex-col">
+          <img src="${b.img}" onerror="this.src='https://placehold.co/600x250/141418/d4af37?text=Banner'" class="h-32 w-full object-cover" />
+          <div class="p-3 space-y-2">
+            <p class="text-xs font-bold text-white truncate">${b.title}</p>
+            <button onclick="adminRemoveBannerPhoto('${b.id}')" class="w-full py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold">Remove Photo</button>
+          </div>
+        </div>
+      `).join('') || '<p class="col-span-full text-xs text-zinc-500">No custom banners added.</p>';
+
+      const products = getStorage('okhub_custom_products', []);
+      document.getElementById('admin-custom-products').innerHTML = products.map(p => `
+        <div class="glass-card rounded-xl overflow-hidden flex flex-col">
+          <img src="${p.img}" onerror="this.src='https://placehold.co/500x500/141418/d4af37?text=Product'" class="h-32 sm:h-36 w-full object-cover" />
+          <div class="p-3 space-y-2">
+            <p class="text-xs font-bold text-white truncate">${p.name}</p>
+            <button onclick="adminRemoveProductPhoto('${p.id}')" class="w-full py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold">Remove Photo</button>
+          </div>
+        </div>
+      `).join('') || '<p class="col-span-full text-xs text-zinc-500">No custom products added.</p>';
+
+      const orders = getStorage('okhub_orders', []);
+      document.getElementById('admin-orders-list').innerHTML = orders.map(o => `
+        <div class="glass-card rounded-xl p-4 space-y-1.5 text-xs min-w-0">
+          <div class="flex justify-between gap-2"><span class="font-mono font-bold text-white">${o.id}</span><span class="text-gold-300 font-bold">₹${o.total}</span></div>
+          <p class="text-zinc-300 break-words">${o.customerName} (${o.customerPhone})</p>
+          <p class="text-zinc-400">Status: ${STATUS_STEPS[o.statusIndex]}</p>
+          <p class="text-zinc-500 break-words">Rider: ${o.rider ? `${o.rider.name} (${o.rider.id})` : 'Unassigned'}</p>
+        </div>
+      `).join('') || '<p class="col-span-full text-xs text-zinc-500">No orders yet.</p>';
+      lucide.createIcons();
+    }
+
+    function startRealtimeSync() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
+        if (!session) return;
+        if (session.role === 'customer' && !document.getElementById('cview-track').classList.contains('hidden')) renderCustomerOrders();
+        if (session.role === 'rider') renderRiderDashboard();
+      }, 2500);
+    }
+
+    window.addEventListener('storage', () => {
+      if (!session) return;
+      if (session.role === 'customer') { renderCarousel(); renderCategoryRacks(); renderCustomerOrders(); }
+      if (session.role === 'rider') renderRiderDashboard();
+      if (session.role === 'admin') renderAdminDashboard();
+    });
+
+    initSeedData();
+    applyRoleRoute();
+  </script>
+</body>
+</html>
